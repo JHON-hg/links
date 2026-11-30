@@ -1,13 +1,19 @@
-/* ===== 1. Base y variables ===== */
-*, *::before, *::after {
+/* ===== 1. Base ===== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 :root {
-  --cafe: #5C3A00;       
-  --amarillo: #FDB913;   
-  --crema: #FFF8E7;      
-  --texto: #2B2118;      
+  --cafe: #5C3A00;
+  /* marca: café */
+  --amarillo: #FDB913;
+  /* marca: pan de yema */
+  --crema: #FFF8E7;
+  /* fondo */
+  --texto: #2B2118;
+  /* texto principal */
 }
 
 body {
@@ -25,20 +31,28 @@ img {
   display: block;
 }
 
-main, footer {
+main,
+footer {
   max-width: 1100px;
   margin: 0 auto;
   padding: 1rem;
 }
 
-/* ===== 2. Tipografía y precios ===== */
-h1, h2, h3 {
+/* ===== 2. Tipografía ===== */
+h1,
+h2,
+h3 {
   color: var(--cafe);
   line-height: 1.2;
 }
 
-h1 { font-size: 2rem; }
-h2 { font-size: 1.5rem; }
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
 
 .precio {
   display: inline-block;
@@ -49,7 +63,7 @@ h2 { font-size: 1.5rem; }
   border-radius: 4px;
 }
 
-/* ===== 3. Encabezado y menú con Flexbox ===== */
+/* ===== 3. Encabezado y menú ===== */
 header {
   display: flex;
   flex-wrap: wrap;
@@ -132,7 +146,7 @@ nav a:hover {
   margin-top: 0.5rem;
 }
 
-/* ===== 5. Responsividad (Mobile First) ===== */
+/* ===== 5. Responsividad (mobile first) ===== */
 @media (min-width: 600px) {
   .catalogo {
     grid-template-columns: repeat(2, 1fr);
@@ -143,22 +157,24 @@ nav a:hover {
   .catalogo {
     grid-template-columns: repeat(4, 1fr);
   }
+
   h1 {
     font-size: 2.5rem;
   }
-  
-  /* Reto: Formulario en dos columnas en laptop */
-  form {
-    max-width: 50rem !important;
-    grid-template-columns: 1fr 1fr;
-  }
-  .grupo-terminos,
-  form button[type="submit"] {
-    grid-column: span 2;
-  }
 }
 
-/* ===== 6. Accesibilidad y Formulario ===== */
+/* Reto: Formulario en dos columnas en laptop */
+form {
+  max-width: 50rem !important;
+  grid-template-columns: 1fr 1fr;
+}
+
+.grupo-terminos,
+form button[type="submit"] {
+  grid-column: span 2;
+}
+
+/* ===== 6. Accesibilidad ===== */
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -172,6 +188,7 @@ header a:focus-visible {
   outline-color: var(--amarillo);
 }
 
+/* Formulario */
 form {
   display: grid;
   gap: 0.75rem;
@@ -189,7 +206,10 @@ label {
   font-weight: bold;
 }
 
-input, select, textarea, button {
+input,
+select,
+textarea,
+button {
   font: inherit;
   width: 100%;
   padding: 0.6rem;
@@ -216,6 +236,7 @@ button {
     animation: none !important;
   }
 }
+
 
 #mi-pedido {
   margin-top: 2rem;
@@ -280,18 +301,21 @@ button {
 /* ===== 7. Mensajes de validación (Semana 3) ===== */
 .error {
   margin: 0;
-  color: #A11A1A;          /* contraste seguro sobre el fondo crema */
+  color: #A11A1A;
+  /* contraste seguro sobre el fondo crema */
   font-weight: bold;
   font-size: 0.9rem;
   margin-top: 0.2rem;
 }
 
 .error:empty {
-  display: none;           /* sin mensaje, no ocupa espacio */
+  display: none;
+  /* sin mensaje, no ocupa espacio */
 }
 
 .error::before {
-  content: "⚠ ";           /* aviso visual que no depende solo del color */
+  content: "⚠ ";
+  /* aviso visual que no depende solo del color */
 }
 
 [aria-invalid="true"] {
