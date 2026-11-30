@@ -4,10 +4,10 @@
 }
 
 :root {
-  --cafe: #5C3A00;       /* marca: café */
-  --amarillo: #FDB913;   /* marca: pan de yema */
-  --crema: #FFF8E7;      /* fondo */
-  --texto: #2B2118;      /* texto principal */
+  --cafe: #5C3A00;       
+  --amarillo: #FDB913;   
+  --crema: #FFF8E7;      
+  --texto: #2B2118;      
 }
 
 body {
