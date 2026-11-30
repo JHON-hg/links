@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto Santa Rosa | Guías 1 a 5</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+  <style>
+    body { background: #FFF8E7; margin: 0; font-family: Arial, sans-serif; }
+    .hero-banner { background: #5C3A00; color: #FFF8E7; padding: 2rem 1rem; text-align: center; }
+    .hero-banner h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+    .hero-banner p  { margin: 0; font-size: .95rem; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center;
+            list-style: none; padding: 0; margin: 0 0 1rem; }
+    .tab {
+      font: inherit; font-weight: 700;
+      padding: .55rem 1.1rem; min-height: 44px;
+      border: 2px solid #FDB913; background: transparent;
+      color: #5C3A00; border-radius: 999px; cursor: pointer;
+    }
+    .tab:hover, .tab:focus-visible, .tab.active {
+      background: #FDB913; color: #161616;
+      outline: 3px solid #5C3A00; outline-offset: 2px;
+    }
+
+    .visor {
+      border: 3px solid #5C3A00; border-radius: 12px; overflow: hidden;
+      background: #fff; box-shadow: 0 4px 10px rgba(92,58,0,.15);
+    }
+    #marco-lab { width: 100%; height: 75vh; min-height: 480px; border: 0; display: block; }
+
+    footer { background: #5C3A00; color: #FFF8E7; padding: .75rem 1rem;
+             text-align: center; font-size: .9rem; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header class="hero-banner">
+    <h1>Proyecto Panadería Santa Rosa</h1>
+    <p>Guías de Laboratorio · Semanas 1 a 5</p>
+  </header>
+
+  <main class="container py-4">
+    <nav aria-label="Seleccionar laboratorio">
+      <ul class="tabs">
+        <li><button class="tab active" data-lab="semana1" aria-selected="true"  aria-controls="marco-lab">Semana 1</button></li>
+        <li><button class="tab"        data-lab="semana2" aria-selected="false" aria-controls="marco-lab">Semana 2</button></li>
+        <li><button class="tab"        data-lab="semana3" aria-selected="false" aria-controls="marco-lab">Semana 3</button></li>
+        <li><button class="tab"        data-lab="semana4" aria-selected="false" aria-controls="marco-lab">Semana 4</button></li>
+        <li><button class="tab"        data-lab="semana5" aria-selected="false" aria-controls="marco-lab">Semana 5</button></li>
+      </ul>
+    </nav>
+
+    <p class="text-center mb-2">
+      <a id="abrir-nueva" href="semana1/index.html" target="_blank" rel="noopener"
+         class="btn btn-sm btn-outline-dark">
+        Abrir este laboratorio en pestaña nueva ↗
+      </a>
+    </p>
+
+    <div class="visor">
+      <iframe id="marco-lab" src="semana1/index.html"
+              title="Vista previa del laboratorio de la semana 1"
+              loading="lazy"></iframe>
+    </div>
+  </main>
+
+  <footer>Elaborado por [TU NOMBRE] · Sección [X]</footer>
+
+  <script>
+    const marco = document.getElementById('marco-lab');
+    const enlaceNueva = document.getElementById('abrir-nueva');
+    const tabs = document.querySelectorAll('.tab');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const url = `${tab.dataset.lab}/index.html`;
+        marco.src = url;
+        marco.title = `Vista previa del laboratorio de la ${tab.textContent.trim()}`;
+        enlaceNueva.href = url;
+
+        tabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+  </script>
+</body>
+</html>

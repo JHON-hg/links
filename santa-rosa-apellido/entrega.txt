@@ -1,0 +1,2 @@
+FDSSDA|sad|45|44|dfs
+N0051|hola.txt|7|54|dias
